@@ -1,0 +1,15 @@
+C:\Desarrollo\Prueba Tecnica\src\main\java\com\example\franquicias\controller\FranquiciaController.java
+C:\Desarrollo\Prueba Tecnica\src\main\java\com\example\franquicias\dto\FranquiciaResponse.java
+C:\Desarrollo\Prueba Tecnica\src\main\java\com\example\franquicias\dto\NombreRequest.java
+C:\Desarrollo\Prueba Tecnica\src\main\java\com\example\franquicias\dto\ProductoMayorStockResponse.java
+C:\Desarrollo\Prueba Tecnica\src\main\java\com\example\franquicias\dto\ProductoRequest.java
+C:\Desarrollo\Prueba Tecnica\src\main\java\com\example\franquicias\dto\ProductoResponse.java
+C:\Desarrollo\Prueba Tecnica\src\main\java\com\example\franquicias\dto\StockRequest.java
+C:\Desarrollo\Prueba Tecnica\src\main\java\com\example\franquicias\dto\SucursalResponse.java
+C:\Desarrollo\Prueba Tecnica\src\main\java\com\example\franquicias\exception\ApiError.java
+C:\Desarrollo\Prueba Tecnica\src\main\java\com\example\franquicias\exception\GlobalExceptionHandler.java
+C:\Desarrollo\Prueba Tecnica\src\main\java\com\example\franquicias\exception\RecursoNoEncontradoException.java
+C:\Desarrollo\Prueba Tecnica\src\main\java\com\example\franquicias\FranquiciasApplication.java
+C:\Desarrollo\Prueba Tecnica\src\main\java\com\example\franquicias\model\Franquicia.java
+C:\Desarrollo\Prueba Tecnica\src\main\java\com\example\franquicias\repository\FranquiciaRepository.java
+C:\Desarrollo\Prueba Tecnica\src\main\java\com\example\franquicias\service\FranquiciaService.java

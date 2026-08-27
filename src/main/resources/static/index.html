@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Franquicias API</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 20px auto; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .empty { padding: 40px; text-align: center; color: #666; }
+    </style>
+</head>
+<body>
+    <h1>Franquicias Registradas</h1>
+    
+    <table id="franquiciasTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Número de Sucursales</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Datos insertados por JavaScript -->
+        </tbody>
+    </table>
+    
+    <div id="emptyState" style="display:none; padding: 40px; text-align: center; color: #666;">
+        <p>No hay franquicias registradas</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            console.log('[INFO] Iniciando carga de franquicias...');
+            try {
+                const url = '/franquicias';
+                console.log('[DEBUG] Realizando fetch a:', url);
+                
+                const response = await fetch(url);
+                console.log('[DEBUG] Respuesta recibida. Status:', response.status, 'Status Text:', response.statusText);
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('[ERROR] Respuesta no exitosa. Body:', errorText);
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const contentType = response.headers.get('content-type');
+                console.log('[DEBUG] Content-Type:', contentType);
+                
+                const franquicias = await response.json();
+                console.log('[DEBUG] Datos parseados. Cantidad:', franquicias.length, 'Datos:', franquicias);
+                
+                const tableBody = document.querySelector('#franquiciasTable tbody');
+                const emptyState = document.getElementById('emptyState');
+                const table = document.getElementById('franquiciasTable');
+                
+                if (!franquicias || franquicias.length === 0) {
+                    console.log('[INFO] No hay franquicias registradas');
+                    if (table) table.style.display = 'none';
+                    if (emptyState) emptyState.style.display = 'block';
+                    return;
+                }
+                
+                console.log('[INFO] Renderizando ' + franquicias.length + ' franquicias');
+                if (table) table.style.display = 'block';
+                if (emptyState) emptyState.style.display = 'none';
+                
+                let rows = '';
+                franquicias.forEach(function(f) {
+                    const numSuc = f.sucursales && f.sucursales.length > 0 ? f.sucursales.length : 0;
+                    console.log('[DEBUG] Añadiendo fila para franquicia:', f.id, f.nombre, 'Sucursales:', numSuc);
+                    rows += '<tr><td>' + (f.id || 'N/A') + '</td><td>' + (f.nombre || 'N/A') + '</td><td>' + numSuc + '</td></tr>';
+                });
+                
+                if (tableBody) tableBody.innerHTML = rows;
+                console.log('[INFO] Tabla cargada exitosamente');
+                
+            } catch (error) {
+                console.error('[ERROR] Error al cargar datos:', error);
+                console.error('[ERROR] Stack:', error.stack);
+                const emptyState = document.getElementById('emptyState');
+                const table = document.getElementById('franquiciasTable');
+                if (table) table.style.display = 'none';
+                if (emptyState) {
+                    emptyState.style.display = 'block';
+                    emptyState.innerHTML = '<p>❌ Error al conectar con la API: ' + error.message + '</p><p style="font-size: 12px; color: #999;">Verifica la consola del navegador para más detalles.</p>';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

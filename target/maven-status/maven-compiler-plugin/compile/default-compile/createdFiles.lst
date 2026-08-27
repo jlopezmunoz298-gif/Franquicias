@@ -1,0 +1,17 @@
+com\example\franquicias\dto\FranquiciaResponse.class
+com\example\franquicias\dto\NombreRequest.class
+com\example\franquicias\dto\ProductoRequest.class
+com\example\franquicias\model\Franquicia.class
+com\example\franquicias\dto\SucursalResponse.class
+com\example\franquicias\exception\ApiError.class
+com\example\franquicias\dto\StockRequest.class
+com\example\franquicias\model\Franquicia$Producto.class
+com\example\franquicias\model\Franquicia$Sucursal.class
+com\example\franquicias\dto\ProductoMayorStockResponse.class
+com\example\franquicias\exception\RecursoNoEncontradoException.class
+com\example\franquicias\controller\FranquiciaController.class
+com\example\franquicias\exception\GlobalExceptionHandler.class
+com\example\franquicias\FranquiciasApplication.class
+com\example\franquicias\service\FranquiciaService.class
+com\example\franquicias\repository\FranquiciaRepository.class
+com\example\franquicias\dto\ProductoResponse.class

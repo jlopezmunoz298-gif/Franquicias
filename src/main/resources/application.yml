@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: franquicias-api
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://localhost:27017/franquicias}
+server:
+  port: ${PORT:8080}
